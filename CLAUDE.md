@@ -88,7 +88,7 @@ Review the diff before committing — major version bumps may require script cha
 
 ## Deployment
 
-Pushing to `master` triggers the `deploy` GitHub Actions workflow, which force-pushes to the Dokku remote at `ssh://dokku@c.iphoting.cc:3022/iphobot`.
+Pushing to `master` triggers the `deploy` GitHub Actions workflow (`.github/workflows/dokku.yml`), which force-pushes to the Dokku remote at `ssh://dokku@dokku-ssh.iphoting.cc/iphobot` through a Cloudflare Access SSH tunnel (`cloudflared access ssh`, pinned image). Deploys are queued, not cancelled, and the push is retried when the tunnel connection drops or Dokku reports a deploy lock; any other push failure fails the job.
 
 You can also push directly to the `dokku` branch to trigger a deploy without merging to master.
 
