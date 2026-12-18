@@ -21,8 +21,6 @@
     "hubot-maps": "^0.0.3",
     "hubot-pwqgen": "^0.0.5",
     "hubot-qr": "^0.0.2",
-    "hubot-scripts": "^2.17.2",
-    "hubot-scripts-stock": "^0.2.1",
     "hubot-telegram": "^1.2.0",
     "hubot-uptimerobot": "^0.0.3",
     "hubot-voting": "^1.1.0",
