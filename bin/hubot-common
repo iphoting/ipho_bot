@@ -8,7 +8,7 @@ export PATH="node_modules/.bin:$PATH"
 # Ignore failures — the directory may not be writable (e.g. Dokku with Telegram adapter).
 touch .hubot_history 2>/dev/null || true
 
-# hubot-telegram reads TELEGRAM_TOKEN; bridge from the canonical env var name
+# adapters/telegram.mjs reads TELEGRAM_TOKEN; bridge from the canonical env var name
 if [ -n "$HUBOT_TELEGRAM_TOKEN" ] && [ -z "$TELEGRAM_TOKEN" ]; then
   export TELEGRAM_TOKEN="$HUBOT_TELEGRAM_TOKEN"
 fi
