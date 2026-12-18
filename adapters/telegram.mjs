@@ -23,7 +23,7 @@ class TelegramAdapter extends Adapter {
     this.interval = process.env.TELEGRAM_INTERVAL || '300'
     this.webhook = process.env.TELEGRAM_WEBHOOK || ''
 
-    this.robot.logger.info(`Telegram Adapter Bot ${this.token} Loaded...`)
+    this.robot.logger.info('Telegram Adapter Bot Loaded...')
 
     this.bot = new TelegramBot(this.token, {
       polling: { autoStart: false, interval: this.interval }
@@ -110,8 +110,8 @@ class TelegramAdapter extends Adapter {
       .then(user => {
         this.robot.logger.info(`Telegram Bot Identified: ${user.first_name}`)
         if (user.first_name !== this.robot.name) {
-          this.robot.logger.warning('It is advised to use the same bot name as your Telegram Bot: ' + user.username)
-          this.robot.logger.warning('Having a different bot name can result in an inconsistent experience when using @mentions')
+          this.robot.logger.warn('It is advised to use the same bot name as your Telegram Bot: ' + user.username)
+          this.robot.logger.warn('Having a different bot name can result in an inconsistent experience when using @mentions')
         }
       })
       .catch(err => this.emit('error', err))
