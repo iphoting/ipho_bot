@@ -12,3 +12,7 @@ touch .hubot_history 2>/dev/null || true
 if [ -n "$HUBOT_TELEGRAM_TOKEN" ] && [ -z "$TELEGRAM_TOKEN" ]; then
   export TELEGRAM_TOKEN="$HUBOT_TELEGRAM_TOKEN"
 fi
+
+# Default to warn so startup details (tokens, connection URLs) stay out of
+# deploy logs. Override with `dokku config:set iphobot HUBOT_LOG_LEVEL=info`.
+export HUBOT_LOG_LEVEL="${HUBOT_LOG_LEVEL:-warn}"

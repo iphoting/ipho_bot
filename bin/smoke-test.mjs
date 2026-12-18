@@ -16,7 +16,7 @@ if (typeof telegramAdapter.use !== 'function') {
 }
 
 const mockRobot = {
-  logger: { info: () => {}, debug: () => {}, warning: () => {} },
+  logger: { info: () => {}, debug: () => {}, warn: () => {}, error: () => {} },
   on: () => {},
   brain: { userForId: (_id, u) => u },
   listenerMiddleware: (fn) => {

@@ -13,12 +13,11 @@ bin/hubot                 Startup script (runs npm install, then hubot)
 Procfile                  Process definitions (web = Telegram adapter)
 ```
 
-Brain storage uses Redis (`hubot-redis-brain`) with S3 fallback (`scripts/s3-brain.js` via `@aws-sdk/client-s3`).
+Brain storage is S3 only (`scripts/s3-brain.js` via `@aws-sdk/client-s3`). It loads the brain from S3 at startup, holds saving until that load finishes, writes at most once per `HUBOT_S3_BRAIN_SAVE_INTERVAL` when the brain changes, and writes once more on shutdown (including SIGTERM). Without the S3 variables the brain lives in memory only. Redis is not used.
 
 ## Prerequisites
 
 - Node.js 22.x
-- A running Redis instance (for brain storage)
 - The `expect` CLI tool (for running tests)
 
 ## Environment Variables
@@ -29,12 +28,13 @@ Brain storage uses Redis (`hubot-redis-brain`) with S3 fallback (`scripts/s3-bra
 | `ANTHROPIC_API_KEY` | Anthropic API key (for Claude AI catchall) |
 | `HUBOT_LLM_MODEL` | Claude model to use (default: `claude-haiku-4-5-20251001`) |
 | `HUBOT_LLM_MAX_HISTORY` | Per-user conversation turns to retain (default: `10`) |
-| `REDIS_URL` | Redis connection URL (default: `redis://localhost:6379`) |
 | `HUBOT_S3_BRAIN_ACCESS_KEY_ID` | AWS access key for S3 brain |
 | `HUBOT_S3_BRAIN_SECRET_ACCESS_KEY` | AWS secret key for S3 brain |
 | `HUBOT_S3_BRAIN_BUCKET` | S3 bucket name |
 | `HUBOT_S3_BRAIN_KEY` | S3 object key (default: `hubot-brain.json`) |
 | `HUBOT_S3_BRAIN_REGION` | AWS region (default: `us-east-1`) |
+| `HUBOT_S3_BRAIN_SAVE_INTERVAL` | Seconds between S3 writes while the brain changes (default: `60`) |
+| `HUBOT_LOG_LEVEL` | Log level (default: `warn`, set in `bin/hubot-common`; use `info` or `debug` when troubleshooting) |
 | `HUBOT_INSTAPAPER_USERNAME` | Instapaper username |
 | `HUBOT_INSTAPAPER_PASSWORD` | Instapaper password |
 
@@ -63,7 +63,7 @@ npm test
 
 This runs `bin/hubot-test.sh` using the `expect` CLI tool. Requires the `HUBOT_S3_BRAIN_ACCESS_KEY_ID` and `HUBOT_S3_BRAIN_SECRET_ACCESS_KEY` env vars (or GitHub Actions secrets) to be set.
 
-CI also runs `bin/smoke-test.mjs` to validate that the Telegram adapter starts cleanly (middleware signatures, class hierarchy).
+CI also runs `bin/smoke-test.mjs` to validate that the Telegram adapter starts cleanly (middleware signatures, class hierarchy), and `bin/s3-brain-test.mjs` to check the S3 brain load, throttled saves and shutdown save against an in-memory S3 stub.
 
 ## Adding Scripts
 
