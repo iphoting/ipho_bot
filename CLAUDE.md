@@ -1,11 +1,11 @@
 # ipho_bot
 
-A personal Hubot Telegram bot deployed on Dokku. Scripts are written in CoffeeScript and live in `scripts/`.
+A personal Hubot Telegram bot deployed on Dokku. Scripts are written in JavaScript and live in `scripts/`.
 
 ## Architecture
 
 ```
-scripts/                  Custom CoffeeScript scripts loaded at startup
+scripts/                  Custom JavaScript scripts loaded at startup
 adapters/telegram.mjs     Custom ESM Telegram adapter (replaces hubot-telegram)
 external-scripts.json     Third-party Hubot plugins to load
 bin/hubot                 Startup script (runs npm install, then hubot)
@@ -34,8 +34,6 @@ Brain storage is S3 only (`scripts/s3-brain.js` via `@aws-sdk/client-s3`). It lo
 | `HUBOT_S3_BRAIN_REGION` | AWS region (default: `us-east-1`) |
 | `HUBOT_S3_BRAIN_SAVE_INTERVAL` | Seconds between S3 writes while the brain changes (default: `60`) |
 | `HUBOT_LOG_LEVEL` | Log level (default: `warn`, set in `bin/hubot-common`; use `info` or `debug` when troubleshooting) |
-| `HUBOT_INSTAPAPER_USERNAME` | Instapaper username |
-| `HUBOT_INSTAPAPER_PASSWORD` | Instapaper password |
 
 Copy `.env.example` (if present) to `.env` — `dotenv` loads it automatically via `bin/hubot-dotenv`.
 
@@ -66,12 +64,14 @@ CI also runs `bin/smoke-test.mjs` to validate that the Telegram adapter starts c
 
 ## Adding Scripts
 
-Create a `.coffee` or `.js` file in `scripts/`. It will be loaded automatically at startup.
+Create a `.js` file in `scripts/`. It will be loaded automatically at startup. (CoffeeScript is no longer installed, so `.coffee` files won't load.)
 
-```coffeescript
-module.exports = (robot) ->
-  robot.respond /hello/i, (res) ->
-    res.reply 'Hi!'
+```js
+module.exports = (robot) => {
+  robot.respond(/hello/i, (res) => {
+    res.reply('Hi!')
+  })
+}
 ```
 
 To add an external plugin: install it (`npm install <pkg>`), add it to `external-scripts.json`, and commit both files.
