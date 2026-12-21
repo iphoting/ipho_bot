@@ -14,7 +14,7 @@ import { Adapter, TextMessage, EnterMessage, LeaveMessage, TopicMessage, Message
 process.env.NTBA_FIX_319 = '1'
 
 const require = createRequire(import.meta.url)
-const TelegramBot = require('node-telegram-bot-api')
+const { TelegramBot } = require('node-telegram-bot-api')
 
 class TelegramAdapter extends Adapter {
   constructor (robot) {
