@@ -119,7 +119,7 @@ class TelegramAdapter extends Adapter {
     if (this.webhook) {
       const endpoint = this.webhook + '/' + this.token
       this.robot.logger.debug(`Listening on ${endpoint}`)
-      this.bot.setWebHook(endpoint).catch(err => this.robot.emit('error', err))
+      this.bot.setWebhook(endpoint).catch(err => this.robot.emit('error', err))
       this.robot.router.post('/' + this.token, (req, res) => {
         this.bot.processUpdate(req.body)
         res.status(200).send({ ok: true })
